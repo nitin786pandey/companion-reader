@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f8f7f5;
+  --color-paper-dark: #121212;
+  --color-ink: #1a1a1a;
+  --color-ink-light: #4a4a4a;
+  --color-ink-dark-mode: #e0e0e0;
+  --color-ink-light-dark-mode: #999999;
+  
+  --color-panel: #ffffff;
+  --color-panel-dark: #1e1e1e;
+  
+  --color-accent-blue: #0ea5e9;
+  --color-accent-blue-dim: rgba(14, 165, 233, 0.1);
+  --color-accent-amber: #f59e0b;
+  --color-accent-amber-dim: rgba(245, 158, 11, 0.1);
+  --color-accent-rose: #f43f5e;
+  --color-accent-rose-dim: rgba(244, 63, 94, 0.1);
+  --color-accent-emerald: #10b981;
+  --color-accent-emerald-dim: rgba(16, 185, 129, 0.1);
+  --color-accent-purple: #8b5cf6;
+  --color-accent-purple-dim: rgba(139, 92, 246, 0.1);
+
+  --font-serif: var(--font-literata);
+  --font-sans: var(--font-onest);
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --bg-main: var(--color-paper);
+    --bg-panel: var(--color-panel);
+    --text-main: var(--color-ink);
+    --text-muted: var(--color-ink-light);
+    --border-subtle: rgba(0, 0, 0, 0.08);
+  }
+
+  .dark {
+    --bg-main: var(--color-paper-dark);
+    --bg-panel: var(--color-panel-dark);
+    --text-main: var(--color-ink-dark-mode);
+    --text-muted: var(--color-ink-light-dark-mode);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .paper-body {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
